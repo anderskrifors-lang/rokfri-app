@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2E7D32">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Rökfri - Sluta röka för gott</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="img/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Splash / Onboarding Screen -->
+    <div id="onboarding" class="screen active">
+        <div class="onboarding-content">
+            <div class="logo">🚭</div>
+            <h1>Rökfri</h1>
+            <p class="tagline">Din resa till ett rökfritt liv börjar här</p>
+            
+            <div class="onboarding-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">💪</span>
+                    <span class="stat-text">5x mer sannolikt att lyckas med 28-dagars programmet</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">❤️</span>
+                    <span class="stat-text">Halverad risk för hjärtattack efter 1 år</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">💰</span>
+                    <span class="stat-text">Spara tusentals kronor varje år</span>
+                </div>
+            </div>
+            
+            <button id="startBtn" class="btn-primary">Börja din resa</button>
+        </div>
+    </div>
+
+    <!-- Setup Screen -->
+    <div id="setup" class="screen">
+        <div class="setup-content">
+            <h2>Berätta lite om dig</h2>
+            
+            <div class="form-group">
+                <label for="cigarettesPerDay">Hur många cigaretter röker du per dag?</label>
+                <input type="number" id="cigarettesPerDay" value="10" min="1" max="100">
+            </div>
+            
+            <div class="form-group">
+                <label for="pricePerPack">Pris per paket (20 st) i kr</label>
+                <input type="number" id="pricePerPack" value="75" min="1" max="500">
+            </div>
+            
+            <div class="form-group">
+                <label for="quitDate">När vill du sluta?</label>
+                <input type="date" id="quitDate">
+            </div>
+            
+            <div class="form-group">
+                <label for="quitReason">Varför vill du sluta röka?</label>
+                <select id="quitReason">
+                    <option value="health">För min hälsa</option>
+                    <option value="family">För min familj</option>
+                    <option value="money">För att spara pengar</option>
+                    <option value="freedom">För att bli fri från beroendet</option>
+                    <option value="fitness">För att orka mer</option>
+                    <option value="other">Annan anledning</option>
+                </select>
+            </div>
+            
+            <button id="saveSetupBtn" class="btn-primary">Jag är redo! 💪</button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="screen">
+        <header class="dashboard-header">
+            <h1>Rökfri</h1>
+            <button id="settingsBtn" class="icon-btn">⚙️</button>
+        </header>
+        
+        <main class="dashboard-main">
+            <!-- Streak Counter -->
+            <div class="streak-card">
+                <div class="streak-number" id="streakDays">0</div>
+                <div class="streak-label">dagar rökfri</div>
+                <div class="streak-time" id="streakTime">0t 0m 0s</div>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card money">
+                    <span class="stat-value" id="moneySaved">0 kr</span>
+                    <span class="stat-label">Sparat</span>
+                </div>
+                <div class="stat-card cigarettes">
+                    <span class="stat-value" id="cigarettesAvoided">0</span>
+                    <span class="stat-label">Cigaretter undvikna</span>
+                </div>
+                <div class="stat-card time">
+                    <span class="stat-value" id="lifeRegained">0</span>
+                    <span class="stat-label">Minuter liv tillbaka</span>
+                </div>
+            </div>
+            
+            <!-- Health Timeline -->
+            <div class="section">
+                <h2>Din hälsa just nu</h2>
+                <div class="health-timeline" id="healthTimeline">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+            
+            <!-- Today's Mission -->
+            <div class="section">
+                <h2>Dagens uppdrag</h2>
+                <div class="mission-card" id="todaysMission">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+            
+            <!-- Daily Tip -->
+            <div class="section">
+                <h2>Tips för dagen</h2>
+                <div class="tip-card" id="dailyTip">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </main>
+        
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-tab="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Hem</span>
+            </button>
+            <button class="nav-item" data-tab="achievements">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Framsteg</span>
+            </button>
+            <button class="nav-item" data-tab="cravings">
+                <span class="nav-icon">🆘</span>
+                <span class="nav-label">Sug</span>
+            </button>
+            <button class="nav-item" data-tab="community">
+                <span class="nav-icon">👥</span>
+                <span class="nav-label">Stories</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Achievements Screen -->
+    <div id="achievements" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" data-back="dashboard">←</button>
+            <h1>Dina framsteg</h1>
+        </header>
+        <main class="achievements-main">
+            <div class="achievements-grid" id="achievementsGrid">
+                <!-- Filled by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Cravings Help Screen -->
+    <div id="cravings" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" data-back="dashboard">←</button>
+            <h1>Hantera suget</h1>
+        </header>
+        <main class="cravings-main">
+            <div class="craving-timer">
+                <p>Suget varar oftast bara <strong>3-5 minuter</strong></p>
+                <button id="startCravingTimer" class="btn-secondary">Starta timer</button>
+                <div id="cravingCountdown" class="countdown hidden">
+                    <span class="countdown-time">5:00</span>
+                    <p>Andas djupt. Du klarar det!</p>
+                </div>
+            </div>
+            
+            <h2>Snabba tips</h2>
+            <div class="tips-list" id="cravingTips">
+                <!-- Filled by JS -->
+            </div>
+            
+            <h2>Distraherande aktiviteter</h2>
+            <div class="activities-grid" id="activities">
+                <!-- Filled by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Community/Stories Screen -->
+    <div id="community" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" data-back="dashboard">←</button>
+            <h1>Inspirerande berättelser</h1>
+        </header>
+        <main class="community-main">
+            <div class="stories-list" id="storiesList">
+                <!-- Filled by JS -->
+            </div>
+            <button id="shareStoryBtn" class="btn-primary">Dela din berättelse</button>
+        </main>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" data-back="dashboard">←</button>
+            <h1>Inställningar</h1>
+        </header>
+        <main class="settings-main">
+            <div class="settings-group">
+                <h3>Din profil</h3>
+                <div class="form-group">
+                    <label for="editCigarettes">Cigaretter per dag</label>
+                    <input type="number" id="editCigarettes" min="1" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="editPrice">Pris per paket (kr)</label>
+                    <input type="number" id="editPrice" min="1" max="500">
+                </div>
+                <button id="saveSettingsBtn" class="btn-secondary">Spara ändringar</button>
+            </div>
+            
+            <div class="settings-group">
+                <h3>Notifikationer</h3>
+                <label class="toggle">
+                    <input type="checkbox" id="notificationsEnabled" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Dagliga påminnelser</span>
+                </label>
+            </div>
+            
+            <div class="settings-group">
+                <h3>Resurser</h3>
+                <a href="tel:020-840000" class="resource-link">📞 Sluta-Röka-Linjen: 020-84 00 00</a>
+                <a href="https://www.1177.se/liv--halsa/tobak-och-alkohol/sa-slutar-du-roka/" target="_blank" class="resource-link">🏥 1177 - Så slutar du röka</a>
+                <a href="https://www.folkhalsomyndigheten.se" target="_blank" class="resource-link">📊 Folkhälsomyndigheten</a>
+            </div>
+            
+            <div class="settings-group danger">
+                <button id="resetBtn" class="btn-danger">Återställ all data</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
